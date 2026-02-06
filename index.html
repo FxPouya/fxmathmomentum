@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="FxMath Momentum EA - Advanced algorithmic trading bot for MetaTrader 5. Professional documentation, installation guide, and trading strategies.">
+    <meta name="keywords" content="forex, trading, EA, MetaTrader 5, MACD, RSI, algorithmic trading, FxMath">
+    <meta name="author" content="FxMath">
+    <title>FxMath Momentum EA v1.02 - Documentation</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="assets/styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                ⚡ FxMath Momentum EA
+                <span class="version-badge">v1.02</span>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" placeholder="Search documentation..." aria-label="Search">
+                <span class="search-shortcut">Ctrl+K</span>
+            </div>
+
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+        <ul>
+            <li><a href="#introduction">📖 Introduction</a></li>
+            <li><a href="#quick-start">🚀 Quick Start</a></li>
+            <li><a href="#features">✨ Features</a></li>
+            <li><a href="#installation">💾 Installation</a></li>
+
+            <h5>Trading</h5>
+            <li><a href="#strategy">📊 Strategy</a></li>
+            <li><a href="#mq5-bug-mode">⚡ MQ5 Bug Mode</a></li>
+            <li><a href="#risk-management">🛡️ Risk Management</a></li>
+
+            <h5>Configuration</h5>
+            <li><a href="#settings">⚙️ Settings Reference</a></li>
+            <li><a href="#indicators">📈 Indicators</a></li>
+
+            <h5>Help</h5>
+            <li><a href="#faq">❓ FAQ</a></li>
+            <li><a href="#troubleshooting">🔧 Troubleshooting</a></li>
+            <li><a href="#changelog">📝 Changelog</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>FxMath Momentum EA</h1>
+            <p>Professional algorithmic trading bot powered by MACD and RSI momentum strategies. Built for MetaTrader 5
+                with advanced risk management and pyramiding capabilities.</p>
+            <div>
+                <a href="#quick-start" class="btn">🚀 Get Started</a>
+                <a href="https://github.com/yourusername/fxmath-momentum" class="btn btn-secondary">📦 Download</a>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <section id="features">
+            <h2>✨ Key Features</h2>
+            <div class="features-grid">
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>MACD + RSI Strategy</h3>
+                    <p>Proven momentum-based strategy combining MACD crossovers with RSI confirmation for
+                        high-probability entries.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Pyramiding Support</h3>
+                    <p>Stack multiple positions during strong trends (up to 10 concurrent positions) for maximum profit
+                        potential.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Advanced Risk Management</h3>
+                    <p>ATR-based stop loss, customizable risk:reward ratios, and daily profit/loss limits to protect
+                        your capital.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h3>MQ5 Bug Mode</h3>
+                    <p>Replicate the profitable behavior of the original MQ5 EA with aggressive trading settings.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📱</div>
+                    <h3>Modern GUI</h3>
+                    <p>Beautiful CustomTkinter interface with real-time monitoring, performance metrics, and easy
+                        configuration.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⚙️</div>
+                    <h3>Fully Customizable</h3>
+                    <p>Fine-tune every parameter from indicator settings to risk management rules to match your trading
+                        style.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Start -->
+        <section id="quick-start">
+            <h2>🚀 Quick Start Guide</h2>
+            <p>Get up and running in 5 minutes:</p>
+
+            <div class="alert alert-info">
+                <strong>Prerequisites:</strong> Windows 10/11, MetaTrader 5 installed, Python 3.8+ (for source), or use
+                the standalone .exe
+            </div>
+
+            <h3>Option 1: Standalone Executable (Recommended)</h3>
+            <pre><code># 1. Download FxMath_Momentum_EA.exe
+# 2. Double-click to run
+# 3. Configure your MT5 connection
+# 4. Click "Start Bot" ✅</code></pre>
+
+            <h3>Option 2: From Source</h3>
+            <pre><code># 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Run the application
+python main.py
+
+# 3. Configure and start trading!</code></pre>
+
+            <div class="alert alert-success">
+                <strong>✅ That's it!</strong> The EA will now monitor the market and execute trades based on your
+                configured strategy.
+            </div>
+        </section>
+
+        <!-- Introduction -->
+        <section id="introduction">
+            <h2>📖 Introduction</h2>
+            <p>FxMath Momentum EA is a sophisticated algorithmic trading system designed for MetaTrader 5. It combines
+                the power of MACD (Moving Average Convergence Divergence) and RSI (Relative Strength Index) indicators
+                to identify high-probability momentum trades.</p>
+
+            <h3>What Makes It Special?</h3>
+            <ul>
+                <li><strong>Proven Strategy:</strong> Based on well-established technical indicators used by
+                    professional traders</li>
+                <li><strong>Pyramiding:</strong> Ability to stack multiple positions during strong trends for
+                    exponential gains</li>
+                <li><strong>Risk Control:</strong> Multiple layers of protection including ATR-based stops and daily
+                    limits</li>
+                <li><strong>MQ5 Bug Mode:</strong> Replicates the profitable behavior of the original MQ5 EA</li>
+                <li><strong>User-Friendly:</strong> Modern GUI makes configuration and monitoring effortless</li>
+            </ul>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Risk Warning:</strong> Trading forex involves substantial risk. Never trade with money you
+                cannot afford to lose. Past performance does not guarantee future results.
+            </div>
+        </section>
+
+        <!-- Installation -->
+        <section id="installation">
+            <h2>💾 Installation</h2>
+
+            <h3>System Requirements</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Requirement</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Operating System</td>
+                        <td>Windows 10/11 (64-bit)</td>
+                    </tr>
+                    <tr>
+                        <td>MetaTrader 5</td>
+                        <td>Latest version</td>
+                    </tr>
+                    <tr>
+                        <td>Python (source only)</td>
+                        <td>3.8 or higher</td>
+                    </tr>
+                    <tr>
+                        <td>RAM</td>
+                        <td>4GB minimum, 8GB recommended</td>
+                    </tr>
+                    <tr>
+                        <td>Disk Space</td>
+                        <td>100MB</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Step-by-Step Installation</h3>
+
+            <h4>1. Install MetaTrader 5</h4>
+            <p>Download and install MT5 from your broker's website. Make sure to:</p>
+            <ul>
+                <li>Enable "Algo Trading" in MT5 settings (Tools → Options → Expert Advisors)</li>
+                <li>Allow DLL imports</li>
+                <li>Connect to your trading account</li>
+            </ul>
+
+            <h4>2. Install Python Dependencies (if running from source)</h4>
+            <pre><code>pip install MetaTrader5 customtkinter</code></pre>
+
+            <h4>3. Configure MT5 Connection</h4>
+            <p>The EA will automatically detect your MT5 installation. If you have multiple terminals:</p>
+            <ul>
+                <li>Go to the "🔧 Filters" tab</li>
+                <li>Select your preferred MT5 terminal from the dropdown</li>
+            </ul>
+
+            <h4>4. First Run</h4>
+            <p>Launch the EA and configure your initial settings:</p>
+            <ul>
+                <li><strong>Symbol:</strong> Choose your trading pair (e.g., EURUSD, XAUUSD)</li>
+                <li><strong>Timeframe:</strong> Select chart timeframe (M5 recommended)</li>
+                <li><strong>Risk:</strong> Set your risk percentage per trade (1% recommended)</li>
+            </ul>
+        </section>
+
+        <!-- Trading Strategy -->
+        <section id="strategy">
+            <h2>📊 Trading Strategy</h2>
+
+            <h3>Core Methodology</h3>
+            <p>The FxMath Momentum EA uses a dual-indicator approach to identify momentum-based trading opportunities:
+            </p>
+
+            <h4>Entry Signals</h4>
+            <p><strong>BUY Signal:</strong></p>
+            <ul>
+                <li>MACD line crosses <strong>above</strong> the signal line (bullish crossover)</li>
+                <li>AND RSI is <strong>above</strong> the threshold (default: 50)</li>
+            </ul>
+
+            <p><strong>SELL Signal:</strong></p>
+            <ul>
+                <li>MACD line crosses <strong>below</strong> the signal line (bearish crossover)</li>
+                <li>AND RSI is <strong>below</strong> the inverse threshold (default: 50)</li>
+            </ul>
+
+            <h4>Exit Strategy</h4>
+            <p>Positions can be closed by:</p>
+            <ul>
+                <li><strong>Take Profit:</strong> Automatically set at Risk:Reward ratio (default: 2.5:1)</li>
+                <li><strong>Stop Loss:</strong> ATR-based dynamic stop (default: 2.0 × ATR)</li>
+                <li><strong>Momentum Reversal:</strong> Optional early exit when MACD crosses opposite direction</li>
+                <li><strong>Cut Profit/Loss:</strong> Daily cumulative limits</li>
+            </ul>
+
+            <h4>Pyramiding (Multiple Positions)</h4>
+            <p>When <strong>MQ5 Bug Mode</strong> is enabled, the EA can open multiple positions in the same direction:
+            </p>
+            <ul>
+                <li>Maximum 10 concurrent positions (configurable)</li>
+                <li>One position per candle maximum</li>
+                <li>All positions in the same direction (all BUY or all SELL)</li>
+                <li>Ideal for capturing strong trending moves</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <strong>💡 Tip:</strong> Pyramiding works best on trending pairs like XAUUSD, EURUSD during strong
+                momentum periods.
+            </div>
+        </section>
+
+        <!-- MQ5 Bug Mode -->
+        <section id="mq5-bug-mode">
+            <h2>⚡ MQ5 Bug Mode</h2>
+            <p>This special mode replicates the behavior of the original MQ5 EA, which had a "bug" that turned out to be
+                highly profitable.</p>
+
+            <h3>What is MQ5 Bug Mode?</h3>
+            <p>The original MQ5 EA had unintended behavior that allowed:</p>
+            <ul>
+                <li><strong>No SL/TP:</strong> Positions opened without stop loss or take profit</li>
+                <li><strong>Multiple Entries:</strong> Multiple positions per bar during strong momentum</li>
+                <li><strong>No Reversal Close:</strong> Positions kept open even when momentum reverses</li>
+            </ul>
+
+            <div class="alert alert-danger">
+                <strong>⚠️ HIGH RISK MODE:</strong> This mode is extremely aggressive and can lead to significant
+                losses. Only use with proper risk management and capital you can afford to lose.
+            </div>
+
+            <h3>How to Enable</h3>
+            <p>MQ5 Bug Mode is <strong>enabled by default</strong> in v1.02. To customize:</p>
+            <ol>
+                <li>Go to the <strong>💰 Risk</strong> tab</li>
+                <li>Check/uncheck the aggressive mode options:
+                    <ul>
+                        <li>✅ Allow positions WITHOUT SL/TP</li>
+                        <li>✅ Allow multiple entries per bar</li>
+                    </ul>
+                </li>
+                <li>Go to <strong>🔧 Filters</strong> tab</li>
+                <li>Set "Max Concurrent Positions" to 10 (default)</li>
+            </ol>
+
+            <p>Or simply click the <strong>🚀 MQ5 BUG MODE</strong> quick preset button in the Controls tab!</p>
+
+            <h3>Performance Characteristics</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Conservative Mode</th>
+                        <th>MQ5 Bug Mode</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Max Positions</td>
+                        <td>1</td>
+                        <td>10</td>
+                    </tr>
+                    <tr>
+                        <td>Stop Loss</td>
+                        <td>Always set</td>
+                        <td>Optional</td>
+                    </tr>
+                    <tr>
+                        <td>Profit Potential</td>
+                        <td>Moderate</td>
+                        <td>Very High</td>
+                    </tr>
+                    <tr>
+                        <td>Risk Level</td>
+                        <td>Low-Medium</td>
+                        <td>Very High</td>
+                    </tr>
+                    <tr>
+                        <td>Recommended For</td>
+                        <td>Beginners</td>
+                        <td>Experienced traders</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Risk Management -->
+        <section id="risk-management">
+            <h2>🛡️ Risk Management</h2>
+
+            <h3>Position Sizing</h3>
+            <p>The EA offers two lot sizing modes:</p>
+
+            <h4>1. Risk-Based (Recommended)</h4>
+            <p>Automatically calculates lot size based on:</p>
+            <ul>
+                <li>Account balance</li>
+                <li>Risk percentage per trade (default: 1%)</li>
+                <li>Stop loss distance in pips</li>
+            </ul>
+            <pre><code>Lot Size = (Account Balance × Risk%) / (Stop Loss Pips × Pip Value)</code></pre>
+
+            <h4>2. Fixed Lot</h4>
+            <p>Use a fixed lot size for all trades (e.g., 0.01, 0.1, 1.0)</p>
+
+            <h3>Stop Loss & Take Profit</h3>
+            <p>Dynamic stops based on ATR (Average True Range):</p>
+            <ul>
+                <li><strong>Stop Loss:</strong> 2.0 × ATR (default) - adapts to market volatility</li>
+                <li><strong>Take Profit:</strong> SL distance × Risk:Reward ratio (default: 2.5:1)</li>
+            </ul>
+
+            <h3>Daily Limits</h3>
+            <p>Protect your account with daily profit/loss limits:</p>
+            <ul>
+                <li><strong>Cut Profit:</strong> Stop trading after reaching daily profit target (default: $100)</li>
+                <li><strong>Cut Loss:</strong> Stop trading after reaching daily loss limit (default: $100)</li>
+            </ul>
+
+            <div class="alert alert-success">
+                <strong>✅ Best Practice:</strong> Start with 1% risk per trade and enable daily limits. Increase risk
+                only after consistent profitable performance.
+            </div>
+        </section>
+
+        <!-- Settings Reference -->
+        <section id="settings">
+            <h2>⚙️ Settings Reference</h2>
+
+            <h3>Indicator Settings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Default</th>
+                        <th>Range</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MACD Fast</td>
+                        <td>16</td>
+                        <td>5-50</td>
+                        <td>Fast EMA period</td>
+                    </tr>
+                    <tr>
+                        <td>MACD Slow</td>
+                        <td>26</td>
+                        <td>10-100</td>
+                        <td>Slow EMA period</td>
+                    </tr>
+                    <tr>
+                        <td>MACD Signal</td>
+                        <td>11</td>
+                        <td>5-50</td>
+                        <td>Signal line period</td>
+                    </tr>
+                    <tr>
+                        <td>RSI Period</td>
+                        <td>14</td>
+                        <td>2-100</td>
+                        <td>RSI calculation period</td>
+                    </tr>
+                    <tr>
+                        <td>RSI Threshold</td>
+                        <td>50</td>
+                        <td>0-100</td>
+                        <td>Entry confirmation level</td>
+                    </tr>
+                    <tr>
+                        <td>ATR Period</td>
+                        <td>14</td>
+                        <td>2-100</td>
+                        <td>Volatility measurement</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Risk Settings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Default</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Stop Loss (ATR)</td>
+                        <td>2.0</td>
+                        <td>SL distance in ATR multiples</td>
+                    </tr>
+                    <tr>
+                        <td>Risk:Reward</td>
+                        <td>2.5:1</td>
+                        <td>TP/SL ratio</td>
+                    </tr>
+                    <tr>
+                        <td>Risk %</td>
+                        <td>1.0%</td>
+                        <td>Account risk per trade</td>
+                    </tr>
+                    <tr>
+                        <td>Max Positions</td>
+                        <td>10</td>
+                        <td>Concurrent position limit</td>
+                    </tr>
+                    <tr>
+                        <td>Cut Profit</td>
+                        <td>$100</td>
+                        <td>Daily profit target</td>
+                    </tr>
+                    <tr>
+                        <td>Cut Loss</td>
+                        <td>$100</td>
+                        <td>Daily loss limit</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Indicators -->
+        <section id="indicators">
+            <h2>📈 Indicators Explained</h2>
+
+            <h3>MACD (Moving Average Convergence Divergence)</h3>
+            <p>MACD measures momentum by comparing two exponential moving averages:</p>
+            <ul>
+                <li><strong>MACD Line:</strong> Fast EMA (16) - Slow EMA (26)</li>
+                <li><strong>Signal Line:</strong> 11-period EMA of MACD line</li>
+                <li><strong>Crossovers:</strong> Generate buy/sell signals</li>
+            </ul>
+
+            <h3>RSI (Relative Strength Index)</h3>
+            <p>RSI measures the speed and magnitude of price changes:</p>
+            <ul>
+                <li><strong>Range:</strong> 0-100</li>
+                <li><strong>Above 50:</strong> Bullish momentum (BUY confirmation)</li>
+                <li><strong>Below 50:</strong> Bearish momentum (SELL confirmation)</li>
+            </ul>
+
+            <h3>ATR (Average True Range)</h3>
+            <p>ATR measures market volatility:</p>
+            <ul>
+                <li>Used to set dynamic stop loss distances</li>
+                <li>Adapts to changing market conditions</li>
+                <li>Higher ATR = wider stops (volatile markets)</li>
+                <li>Lower ATR = tighter stops (calm markets)</li>
+            </ul>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq">
+            <h2>❓ Frequently Asked Questions</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>What is the minimum deposit required?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>We recommend a minimum of $500 for conservative trading (1% risk per trade). For MQ5 Bug Mode
+                            with pyramiding, $1000+ is recommended to handle multiple concurrent positions safely.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Which currency pairs work best?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>The EA works best on trending pairs with good liquidity:</p>
+                        <ul>
+                            <li><strong>Excellent:</strong> XAUUSD (Gold), EURUSD, GBPUSD</li>
+                            <li><strong>Good:</strong> USDJPY, AUDUSD, USDCAD</li>
+                            <li><strong>Avoid:</strong> Exotic pairs with high spreads</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>What timeframe should I use?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>M5 (5-minute) is the recommended default. However, the EA works on any timeframe:</p>
+                        <ul>
+                            <li><strong>M1-M5:</strong> More signals, higher frequency (scalping)</li>
+                            <li><strong>M15-H1:</strong> Balanced approach (swing trading)</li>
+                            <li><strong>H4-D1:</strong> Fewer but higher quality signals (position trading)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Can I run the EA on multiple pairs simultaneously?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Currently, each instance of the EA monitors one symbol. To trade multiple pairs, you can run
+                            multiple instances of the EA with different configurations. Make sure to adjust your risk
+                            accordingly!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Is MQ5 Bug Mode safe?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p><strong>No, it is high risk.</strong> MQ5 Bug Mode can be very profitable but also very
+                            dangerous. It allows positions without stop losses and multiple concurrent positions. Only
+                            use it if:</p>
+                        <ul>
+                            <li>You have experience with aggressive trading strategies</li>
+                            <li>You can afford to lose your entire trading capital</li>
+                            <li>You actively monitor the EA and can intervene if needed</li>
+                            <li>You use strict daily loss limits</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <h3>Does the EA work on demo accounts?</h3>
+                    <span class="accordion-icon">▼</span>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <p>Yes! We <strong>strongly recommend</strong> testing on a demo account first. Run the EA for
+                            at least 1-2 weeks on demo to understand its behavior before risking real money.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section id="troubleshooting">
+            <h2>🔧 Troubleshooting</h2>
+
+            <h3>EA Won't Connect to MT5</h3>
+            <p><strong>Solution:</strong></p>
+            <ul>
+                <li>Make sure MT5 is running and logged in</li>
+                <li>Check that "Algo Trading" is enabled in MT5 (Tools → Options → Expert Advisors)</li>
+                <li>If you have multiple MT5 terminals, select the correct one in the EA settings</li>
+                <li>Try restarting both MT5 and the EA</li>
+            </ul>
+
+            <h3>No Trades Being Opened</h3>
+            <p><strong>Possible causes:</strong></p>
+            <ul>
+                <li><strong>No signals:</strong> Market conditions may not meet entry criteria. Be patient!</li>
+                <li><strong>Daily limits reached:</strong> Check if cut profit/loss limits were triggered</li>
+                <li><strong>Time filter:</strong> Verify time filter settings aren't blocking trades</li>
+                <li><strong>Max positions:</strong> Check if max concurrent positions limit is reached</li>
+            </ul>
+
+            <h3>Positions Not Pyramiding</h3>
+            <p><strong>Check these settings:</strong></p>
+            <ul>
+                <li>✅ "Allow multiple entries per bar" is enabled (💰 Risk tab)</li>
+                <li>✅ "Max Concurrent Positions" is set to 10 (🔧 Filters tab)</li>
+                <li>✅ You haven't already reached the max position limit</li>
+                <li>✅ There's a new candle (only one position per candle allowed)</li>
+            </ul>
+
+            <h3>High Slippage or Order Rejections</h3>
+            <p><strong>Solutions:</strong></p>
+            <ul>
+                <li>Increase "Max Slippage" setting (default: 30 points)</li>
+                <li>Trade during high liquidity hours (avoid news events)</li>
+                <li>Use a broker with good execution quality</li>
+                <li>Reduce lot size if your account is too small</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <strong>💡 Still having issues?</strong> Check the log panel in the EA for detailed error messages. Most
+                issues are clearly indicated there.
+            </div>
+        </section>
+
+        <!-- Changelog -->
+        <section id="changelog">
+            <h2>📝 Changelog</h2>
+
+            <h3>Version 1.02 (2026-02-06)</h3>
+            <div class="alert alert-success">
+                <strong>🎉 New Features:</strong>
+                <ul>
+                    <li>✅ <strong>Multiple Position Support:</strong> Now properly pyramids up to 10 concurrent
+                        positions</li>
+                    <li>✅ <strong>Improved Position Management:</strong> Each position tracked individually with ticket
+                        numbers</li>
+                    <li>✅ <strong>Enhanced Exit Logic:</strong> Closes all positions on momentum reversal (if enabled)
+                    </li>
+                    <li>✅ <strong>Better Logging:</strong> More detailed position tracking and pyramiding notifications
+                    </li>
+                </ul>
+                <strong>🔧 Fixes:</strong>
+                <ul>
+                    <li>Fixed default max_open_trades (now 10 instead of 1)</li>
+                    <li>Fixed position counting logic to properly support pyramiding</li>
+                    <li>Fixed main loop to always check for entry signals when not at max positions</li>
+                </ul>
+            </div>
+
+            <h3>Version 1.01 (2026-02-04)</h3>
+            <div class="alert alert-info">
+                <strong>Features:</strong>
+                <ul>
+                    <li>Rebranded from "FX Momentum Bot" to "FxMath Momentum EA"</li>
+                    <li>MQ5 Bug Mode enabled by default</li>
+                    <li>Improved GUI with tabbed interface</li>
+                    <li>Added quick preset buttons</li>
+                </ul>
+            </div>
+
+            <h3>Version 1.0 (2026-02-01)</h3>
+            <div class="alert alert-info">
+                <strong>Initial Release:</strong>
+                <ul>
+                    <li>MACD + RSI momentum strategy</li>
+                    <li>ATR-based risk management</li>
+                    <li>CustomTkinter GUI</li>
+                    <li>Real-time monitoring dashboard</li>
+                    <li>Cut profit/loss functionality</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            style="margin-top: 4rem; padding: 2rem 0; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted);">
+            <p>© 2026 FxMath. Built with ⚡ for professional traders.</p>
+            <p style="font-size: 0.85rem; margin-top: 0.5rem;">
+                <a href="https://github.com/yourusername/fxmath-momentum">GitHub</a> •
+                <a href="mailto:support@fxmath.com">Support</a> •
+                <a href="#introduction">Documentation</a>
+            </p>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script src="assets/script.js"></script>
+</body>
+
+</html>
